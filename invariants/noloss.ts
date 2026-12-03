@@ -127,3 +127,17 @@ export function withdrawPrincipal(pool: Pool, owner: string): { pool: Pool; amou
     pool: { ...pool, deposits: pool.deposits.filter((d) => d.owner !== owner) },
   };
 }
+
+export function depositorCount(pool: Pool): number {
+  return pool.deposits.length;
+}
+
+/** Floor basis points of total principal held by owner (0–10000). */
+export function principalShareBps(pool: Pool, owner: string): bigint {
+  assertName(owner);
+  const total = totalPrincipal(pool);
+  if (total === 0n) return 0n;
+  const row = pool.deposits.find((d) => d.owner === owner);
+  if (!row) return 0n;
+  return (row.principal * 10_000n) / total;
+}
