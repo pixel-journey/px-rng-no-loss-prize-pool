@@ -141,3 +141,8 @@ export function principalShareBps(pool: Pool, owner: string): bigint {
   if (!row) return 0n;
   return (row.principal * 10_000n) / total;
 }
+
+/** True when the yield pot holds a positive balance. */
+export function hasYield(pool: Pool): boolean {
+  return pool.yieldPot > 0n;
+}
