@@ -146,3 +146,8 @@ export function principalShareBps(pool: Pool, owner: string): bigint {
 export function hasYield(pool: Pool): boolean {
   return pool.yieldPot > 0n;
 }
+
+/** True when no depositors hold principal. */
+export function isEmptyPool(pool: Pool): boolean {
+  return pool.deposits.length === 0;
+}
