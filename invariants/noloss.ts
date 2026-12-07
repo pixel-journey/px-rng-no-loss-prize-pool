@@ -161,3 +161,8 @@ export function isEmptyPool(pool: Pool): boolean {
 export function canAward(pool: Pool): boolean {
   return pool.deposits.length > 0 && pool.yieldPot > 0n && pool.awardedRound !== pool.round;
 }
+
+/** True when the current round has already paid its pot. */
+export function isRoundAwarded(pool: Pool): boolean {
+  return pool.awardedRound === pool.round;
+}
