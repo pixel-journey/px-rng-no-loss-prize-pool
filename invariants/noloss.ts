@@ -147,6 +147,11 @@ export function hasYield(pool: Pool): boolean {
   return pool.yieldPot > 0n;
 }
 
+/** True when the yield pot is empty. */
+export function isEmptyYield(pool: Pool): boolean {
+  return pool.yieldPot === 0n;
+}
+
 /** True when no depositors hold principal. */
 export function isEmptyPool(pool: Pool): boolean {
   return pool.deposits.length === 0;
